@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINOY ADS NETWORK PARTY • Official Ad Exchange</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+  body{background:#090D16;color:#F8FAFC;line-height:1.5;padding:12px}
+  .wrap{max-width:680px;margin:0 auto}
+  header{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:2px solid #FFD600;border-radius:16px;padding:18px 14px;text-align:center;margin-bottom:12px}
+  h1{color:#FFD600;font-size:20px;letter-spacing:.5px}
+  .sub{color:#38BDF8;font-size:11.5px;font-weight:700;margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat-box{background:#131B2E;border:1.5px solid #1E293B;border-radius:12px;padding:10px;text-align:center}
+  .stat-lbl{font-size:10.5px;color:#94A3B8;font-weight:700}
+  .stat-val{font-size:15px;color:#FFD600;font-weight:800;margin-top:2px}
+  .panel{background:#131B2E;border:1.5px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px}
+  .ad-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .ad-card{background:#1E293B;border:2px solid #0284C7;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:125px}
+  .ad-tag{font-size:9.5px;background:#0F172A;color:#38BDF8;padding:2px 6px;border-radius:5px;width:fit-content;margin:0 auto 6px}
+  .ad-card h4{color:#FFD600;font-size:13px;margin-bottom:4px}
+  .ad-card p{color:#CBD5E1;font-size:11px;margin-bottom:8px}
+  .btn{display:block;width:100%;text-align:center;background:#FFD600;color:#0F172A;font-weight:800;padding:10px;border-radius:9px;text-decoration:none;border:none;font-size:12.5px;cursor:pointer}
+  .btn-green{background:#00C853;color:#FFF}
+  .btn-disabled{background:#334155;color:#94A3B8;cursor:not-allowed}
+  input{width:100%;background:#0F172A;border:1.5px solid #334155;color:#FFF;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12.5px}
+  .msg{font-size:12px;color:#38BDF8;font-weight:700;text-align:center;margin-top:6px}
+  footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:16px;padding-top:12px;border-top:1px solid #1E293B}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👑 PINOY ADS NETWORK PARTY</h1>
+    <div class="sub">OPEN TO ALL • NO STORE NEEDED • SELF-VIEW ALLOWED</div>
+    <p style="font-size:11.5px;color:#CBD5E1;margin-top:6px">Rate: <strong>0.0001 / Ad</strong> • <strong>+2 Ads</strong> per Batch • <strong>100 Ads/Day</strong> Limit per Phone</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-lbl">TODAY'S QUOTA</div>
+      <div class="stat-val" id="dailyTxt">0 / 100</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-lbl">TOTAL ADS VIEWED</div>
+      <div class="stat-val" id="totalTxt">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-lbl">EARNINGS ($)</div>
+      <div class="stat-val" id="balTxt">$0.0000</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="color:#FFD600;font-size:14px">📺 LIVE +2 AD SLOTS (0.0002 / BATCH)</h2>
+      <span style="font-size:11px;color:#00E5FF;font-weight:700">NO TOTAL LIMIT</span>
+    </div>
+
+    <div class="ad-pair" id="adPair"></div>
+
+    <button class="btn btn-green" id="nextBtn" onclick="serveNextPair()">⚡ LOAD NEXT +2 ADS (+0.0002)</button>
+    <div class="msg" id="statusMsg">Tap button above to load +2 ads and earn 0.0001 per ad!</div>
+  </div>
+
+  <div class="panel">
+    <h2 style="color:#FFD600;font-size:14px;margin-bottom:8px">➕ ADD YOUR AD (OPEN TO ALL ADVERTISERS)</h2>
+    <input type="text" id="adTitle" placeholder="Ad Title (e.g. My YouTube / Shopee / App)">
+    <input type="text" id="adDesc" placeholder="Short Description (e.g. Download & Play Free!)">
+    <input type="text" id="adUrl" placeholder="Destination Link (https://...)">
+    <button class="btn" onclick="publishAd()">🚀 PUBLISH AD TO NETWORK</button>
+    <div class="msg" id="pubMsg"></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="color:#FFD600;font-size:14px;margin-bottom:6px">💸 WITHDRAWAL ($1.00 MINIMUM)</h2>
+    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:8px">Reach <strong>$1.0000</strong> (10,000 Ad Views) to request GCash / Maya payout.</p>
+    <input type="text" id="gcashInput" placeholder="Enter GCash / Maya Number & Name">
+    <button class="btn" onclick="requestWithdraw()">💳 REQUEST $1.00 PAYOUT</button>
+    <div class="msg" id="wdMsg"></div>
+  </div>
+
+  <footer>
+    <strong>Created & Owned by: Alfred Araneta Mata</strong><br>
+    PINOY FIRST APPS AND GAME • PINOY ADS NETWORK PARTY<br>
+    Sta. Cruz Poblacion, San Luis, Pampanga, Philippines • mataalfred73@gmail.com
+  </footer>
+</div>
+
+<script>
+const RATE = 0.0001;
+const DAILY_LIMIT = 100;
+const todayKey = 'pap_daily_' + new Date().toISOString().slice(0, 10);
+
+let defaultAds = [
+  { title: "🚌 Pinoy Jeepney Party", desc: "3-Lane Manila to Baguio Highway Arcade!", url: "https://" + "alfred122.itch.io/pinoy-jeepney-party" },
+  { title: "🍉 Pinoy Fruit Party", desc: "5v5 Tropical Fruit Match-3 Warzone!", url: "https://" + "alfred122.itch.io/pinoy-fruit-party" },
+  { title: "👑 Pinoy First Portal", desc: "Official Filipino Android Games Hub!", url: "https://" + "mataalfred73-svg.github.io" },
+  { title: "🎡 Pinoy Spin Party", desc: "Fiesta Wheel & VIP Vaults Coming Soon!", url: "https://" + "mataalfred73-svg.github.io" }
+];
+
+let customAds = JSON.parse(localStorage.getItem('pap_custom_ads') || '[]');
+let adPool = defaultAds.concat(customAds);
+let totalAds = parseInt(localStorage.getItem('pap_total_ads') || '0', 10);
+let dailyAds = parseInt(localStorage.getItem(todayKey) || '0', 10);
+let cursor = 0;
+
+function updateUI() {
+  document.getElementById('dailyTxt').innerText = dailyAds + ' / ' + DAILY_LIMIT;
+  document.getElementById('totalTxt').innerText = totalAds.toLocaleString();
+  document.getElementById('balTxt').innerText = '$' + (totalAds * RATE).toFixed(4);
+  const btn = document.getElementById('nextBtn');
+  if (dailyAds >= DAILY_LIMIT) {
+    btn.className = 'btn btn-disabled';
+    btn.innerText = '🛑 DAILY LIMIT REACHED (100/100 TODAY)';
+    document.getElementById('statusMsg').innerText = 'Quota complete for this phone today! Come back tomorrow.';
+  }
+}
+
+function serveNextPair() {
+  if (dailyAds >= DAILY_LIMIT) { updateUI(); return; }
+  const pairBox = document.getElementById('adPair');
+  pairBox.innerHTML = '';
+  let servedNow = 0;
+  for (let i = 0; i < 2; i++) {
+    if (dailyAds >= DAILY_LIMIT) break;
+    const item = adPool[cursor % adPool.length];
+    cursor++;
+    dailyAds++;
+    totalAds++;
+    servedNow++;
+    const card = document.createElement('div');
+    card.className = 'ad-card';
+    card.innerHTML = '<div><div class="ad-tag">SPONSORED • +0.0001</div><h4>' + item.title + '</h4><p>' + item.desc + '</p></div><a class="btn" href="' + item.url + '" target="_blank">VISIT ➔</a>';
+    pairBox.appendChild(card);
+  }
+  localStorage.setItem(todayKey, dailyAds);
+  localStorage.setItem('pap_total_ads', totalAds);
+  document.getElementById('statusMsg').innerText = '✅ +' + servedNow + ' Ads Credited (+$' + (servedNow * RATE).toFixed(4) + ')!';
+  updateUI();
+}
+
+function publishAd() {
+  const t = document.getElementById('adTitle').value.trim();
+  const d = document.getElementById('adDesc').value.trim();
+  const u = document.getElementById('adUrl').value.trim();
+  if (!t || !u.startsWith('http')) {
+    document.getElementById('pubMsg').innerText = '⚠️ Enter a valid Ad Title and https:// link.';
+    return;
+  }
+  const newAd = { title: t, desc: d || 'Sponsored Pinoy Ad', url: u };
+  customAds.push(newAd);
+  localStorage.setItem('pap_custom_ads', JSON.stringify(customAds));
+  adPool = defaultAds.concat(customAds);
+  document.getElementById('adTitle').value = '';
+  document.getElementById('adDesc').value = '';
+  document.getElementById('adUrl').value = '';
+  document.getElementById('pubMsg').innerText = '🎉 Ad Published Live into PINOY ADS NETWORK PARTY!';
+}
+
+function requestWithdraw() {
+  const bal = totalAds * RATE;
+  const info = document.getElementById('gcashInput').value.trim();
+  if (bal < 1.0) {
+    document.getElementById('wdMsg').innerText = '⚠️ Minimum withdrawal is $1.0000 (Current: $' + bal.toFixed(4) + ')';
+    return;
+  }
+  if (!info) {
+    document.getElementById('wdMsg').innerText = '⚠️ Please enter your GCash / Maya details.';
+    return;
+  }
+  document.getElementById('wdMsg').innerText = '✅ Payout request for $' + bal.toFixed(4) + ' recorded for ' + info + '!';
+}
+
+serveNextPair();
+</script>
+</body>
+</html>
