@@ -26,7 +26,7 @@
   .btn{display:block;width:100%;text-align:center;background:#FFD600;color:#0F172A;font-weight:800;padding:10px;border-radius:9px;text-decoration:none;border:none;font-size:12.5px;cursor:pointer}
   .btn-green{background:#00C853;color:#FFF}
   .btn-disabled{background:#334155;color:#94A3B8;cursor:not-allowed}
-  input{width:100%;background:#0F172A;border:1.5px solid #334155;color:#FFF;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12.5px}
+  input,textarea{width:100%;background:#0F172A;border:1.5px solid #334155;color:#FFF;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12px;font-family:inherit}
   .msg{font-size:12px;color:#38BDF8;font-weight:700;text-align:center;margin-top:6px}
   .info-list{padding-left:18px;color:#CBD5E1;font-size:12px}
   .info-list li{margin-bottom:6px}
@@ -38,8 +38,8 @@
 <div class="wrap">
   <header>
     <h1>👑 PINOY ADS NETWORK PARTY</h1>
-    <div class="sub">OFFICIAL DIGITAL AD EXCHANGE • OPEN TO ALL</div>
-    <div class="live-pill" id="fbBadge">🟢 LIVE FIREBASE SYNC ACTIVE</div>
+    <div class="sub">OFFICIAL DIGITAL AD EXCHANGE • LIVE PRODUCTION</div>
+    <div class="live-pill" id="fbBadge">🟢 LIVE PRODUCTION NETWORK</div>
     <p style="font-size:11.5px;color:#CBD5E1;margin-top:6px">Rate: <strong>$0.0001 / Ad</strong> • <strong>+2 Ads</strong> per Batch • <strong>100 Ads/Day</strong> Quota per Device</p>
   </header>
 
@@ -58,7 +58,7 @@
     </div>
     <div class="stat-box" style="border-color:#00C853">
       <div class="stat-lbl">🌐 GLOBAL NETWORK VIEWS</div>
-      <div class="stat-val" style="color:#00E5FF" id="globalTxt">Loading...</div>
+      <div class="stat-val" style="color:#00E5FF" id="globalTxt">0</div>
     </div>
   </div>
 
@@ -69,17 +69,17 @@
     </div>
     <div class="ad-pair" id="adPair"></div>
     <button class="btn btn-green" id="nextBtn" onclick="serveNextPair()">⚡ LOAD NEXT +2 ADS (+$0.0002)</button>
-    <div class="msg" id="statusMsg">Tap the button above to load +2 ads and earn $0.0001 per ad!</div>
+    <div class="msg" id="statusMsg">Tap the button above to load +2 live ads and earn $0.0001 per ad.</div>
   </div>
 
   <div class="panel">
     <h2>📖 ABOUT & HOW IT WORKS</h2>
     <p style="font-size:12px;color:#CBD5E1;margin-bottom:8px">
-      <strong>PINOY ADS NETWORK PARTY</strong> is a Filipino-built digital ad exchange and traffic platform where creators, online sellers, and developers can promote their links worldwide while users earn rewards by viewing sponsored ads.
+      <strong>PINOY ADS NETWORK PARTY</strong> is a digital ad exchange and traffic platform where creators, online sellers, and developers promote their links worldwide while users earn rewards by viewing live sponsored campaigns.
     </p>
     <ol class="info-list">
-      <li><strong>For Viewers (Earners):</strong> Tap <em>"LOAD NEXT +2 ADS"</em> to view 2 sponsored campaigns per batch. Every ad view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> across the 100-ad daily device quota).</li>
-      <li><strong>For Advertisers (Creators & Sellers):</strong> Submit your campaign below to broadcast your link live across all connected devices in the network.</li>
+      <li><strong>For Viewers (Earners):</strong> Tap <em>"LOAD NEXT +2 ADS"</em> to view 2 sponsored campaigns per batch. Every ad view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> within the 100-ad daily device quota).</li>
+      <li><strong>For Advertisers (Creators & Sellers):</strong> Submit your campaign below to broadcast your link live across all connected devices and partner apps.</li>
       <li><strong>Payouts ($1.00 Minimum):</strong> Once your balance reaches <strong>$1.0000</strong> (10,000 total ad views), submit your GCash, Maya, or PayPal details to request a payout.</li>
     </ol>
   </div>
@@ -87,30 +87,38 @@
   <div class="panel">
     <h2>⚖️ OFFICIAL RULES & GUIDELINES</h2>
     <ul class="info-list">
-      <li><strong>Daily Device Quota:</strong> Up to <strong>100 ad views per day</strong> are credited per device/browser (automatically resets daily, with <em>no limit</em> on total accumulated earnings).</li>
+      <li><strong>Daily Device Quota:</strong> Up to <strong>100 ad views per day</strong> are credited per device/browser (resets automatically every 24 hours, with <em>no limit</em> on total accumulated earnings).</li>
       <li><strong>Open Access Policy:</strong> Open to everyone with no app store approval required; self-viewing is permitted within the 100 ads/day device quota.</li>
       <li><strong>Strict Content Policy:</strong> Phishing links, adult content, malware, and illegal gambling promotions are strictly prohibited. Violating ads will be removed immediately without refund.</li>
-      <li><strong>Payout Verification:</strong> All $1.00+ payout requests undergo manual admin verification before disbursement via GCash, Maya, or PayPal.</li>
+      <li><strong>Payout Verification:</strong> All $1.00+ payout requests undergo admin verification before disbursement via GCash, Maya, or PayPal.</li>
     </ul>
   </div>
 
   <div class="panel">
-    <h2>➕ SUBMIT ADVERTISER CAMPAIGN (OPEN TO ALL)</h2>
+    <h2>➕ SUBMIT ADVERTISER CAMPAIGN</h2>
     <div class="pay-box">
       <strong>📢 Advertiser Rates & Priority Top-Up:</strong><br>
       • Starter Package: <strong>₱10.00 ($0.20)</strong> = 100,000 Network Views | <strong>₱100.00 ($2.00)</strong> = 1,000,000 Views<br>
       • For priority placement, email your payment receipt and Ad Title to <strong>mataalfred73@gmail.com</strong>.
     </div>
-    <input type="text" id="adTitle" placeholder="Ad Title (e.g. My YouTube / Shop / Mobile App)">
-    <input type="text" id="adDesc" placeholder="Short Description (e.g. Download & Play Free!)">
+    <input type="text" id="adTitle" placeholder="Ad Title (e.g. Official Store / Channel / App)">
+    <input type="text" id="adDesc" placeholder="Short Description (e.g. Visit & Explore Now!)">
     <input type="text" id="adUrl" placeholder="Destination URL (https://...)">
-    <button class="btn" onclick="publishAd()">🚀 PUBLISH LIVE TO FIREBASE</button>
+    <button class="btn" onclick="publishAd()">🚀 PUBLISH CAMPAIGN LIVE</button>
     <div class="msg" id="pubMsg"></div>
   </div>
 
   <div class="panel">
+    <h2>🧩 EMBED IN YOUR APP OR WEBSITE (DEVELOPERS)</h2>
+    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:6px"><strong>Android / Sketchware Pro WebView URL (Height: 75dp):</strong></p>
+    <input type="text" id="appWidgetUrl" readonly value="">
+    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:6px"><strong>Website / Blog HTML Iframe Code:</strong></p>
+    <textarea id="webEmbedCode" rows="2" readonly></textarea>
+  </div>
+
+  <div class="panel">
     <h2>💸 WITHDRAWAL REQUEST ($1.00 MINIMUM)</h2>
-    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:8px">Reach <strong>$1.0000</strong> (10,000 Ad Views) to send your payout request directly to Admin.</p>
+    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:8px">Reach <strong>$1.0000</strong> (10,000 Ad Views) to submit your payout request.</p>
     <input type="text" id="gcashInput" placeholder="Enter GCash / Maya / PayPal & Full Name">
     <button class="btn" onclick="requestWithdraw()">💳 REQUEST $1.00 PAYOUT</button>
     <div class="msg" id="wdMsg"></div>
@@ -125,43 +133,36 @@
 
 <script>
 const FB = "https://" + "pinoy-spin-party-default-rtdb.asia-southeast1.firebasedatabase.app/pinoy_ads_party";
+const BASE = "https://" + "mataalfred73-svg.github.io/pinoy-ads-party/";
+const WIDGET = BASE + "widget.html";
 const R = 0.0001, LIM = 100;
-const tk = 'pap_' + new Date().toISOString().slice(0,10);
+const tk = 'pap_live_' + new Date().toISOString().slice(0,10);
+
+document.getElementById('appWidgetUrl').value = WIDGET;
+document.getElementById('webEmbedCode').value = '<iframe src="' + WIDGET + '" width="100%" height="76" style="border:none;border-radius:10px;overflow:hidden;" loading="lazy"></iframe>';
+
 let defAds = [
-  {title:"🚌 Pinoy Jeepney Party",desc:"3-Lane Manila to Baguio Highway Arcade!",url:"https://" + "alfred122.itch.io/pinoy-jeepney-party"},
-  {title:"🍉 Pinoy Fruit Party",desc:"5v5 Tropical Fruit Match-3 Warzone!",url:"https://" + "alfred122.itch.io/pinoy-fruit-party"},
-  {title:"👑 Pinoy First Portal",desc:"Official Filipino Android Games Hub!",url:"https://" + "mataalfred73-svg.github.io"},
-  {title:"🎡 Pinoy Spin Party",desc:"Fiesta Wheel & VIP Vaults Coming Soon!",url:"https://" + "mataalfred73-svg.github.io"}
+  {title:"📢 Open Ad Slot #1",desc:"Advertise your brand or app live across the network!",url:BASE},
+  {title:"📢 Open Ad Slot #2",desc:"Submit your campaign below for instant visibility!",url:BASE}
 ];
-let pool = [...defAds], tot = +localStorage.getItem('pap_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
+let pool = [...defAds], tot = +localStorage.getItem('pap_live_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
 
 function ui() {
   dailyTxt.innerText = day + ' / ' + LIM;
   totalTxt.innerText = tot.toLocaleString();
   balTxt.innerText = '$' + (tot * R).toFixed(4);
   globalTxt.innerText = glob.toLocaleString();
-  if (day >= LIM) { nextBtn.className='btn btn-disabled'; nextBtn.innerText='🛑 DAILY LIMIT REACHED (100/100)'; statusMsg.innerText='Daily device quota completed! Come back tomorrow.'; }
+  if (day >= LIM) { nextBtn.className='btn btn-disabled'; nextBtn.innerText='🛑 DAILY LIMIT REACHED (100/100)'; statusMsg.innerText='Daily device quota completed. Resets tomorrow.'; }
 }
 
 async function syncFB() {
   try {
     let d = await (await fetch(FB + '.json')).json();
-    if (d && d.stats && d.stats.total_views) glob = d.stats.total_views;
-    if (d && d.ads) pool = defAds.concat(Object.values(d.ads));
+    if (d && d.stats && typeof d.stats.total_views === 'number') glob = d.stats.total_views;
+    if (d && d.ads) {
+      let liveList = Object.values(d.ads);
+      if (liveList.length > 0) pool = liveList;
+    }
     ui();
-  } catch(e) { fbBadge.innerText='🟡 OFFLINE CACHE MODE'; }
+  } catch(e) { fbBadge.innerText='🟡 SYNC RECONNECTING'; }
 }
-
-async function addGlob(n) {
-  try {
-    let c = (await (await fetch(FB + '/stats/total_views.json')).json()) || 0;
-    glob = c + n; ui();
-    await fetch(FB + '/stats/total_views.json', {method:'PUT', body:JSON.stringify(glob)});
-  } catch(e) {}
-}
-
-function serveNextPair() {
-  if (day >= LIM) return ui();
-  adPair.innerHTML = ''; let n = 0;
-  for (let i=0; i<2 && day<LIM; i++) {
-    let x = pool[cur++ % pool.length]; day++; tot++; n++;
