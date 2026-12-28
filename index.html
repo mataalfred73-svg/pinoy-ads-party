@@ -75,11 +75,11 @@
   <div class="panel">
     <h2>📖 ABOUT & HOW IT WORKS</h2>
     <p style="font-size:12px;color:#CBD5E1;margin-bottom:8px">
-      <strong>PINOY ADS NETWORK PARTY</strong> is a digital ad exchange and traffic platform where creators, online sellers, and developers promote their links worldwide while users earn rewards by viewing live sponsored campaigns.
+      <strong>PINOY ADS NETWORK PARTY</strong> is a digital ad exchange and traffic platform funded by pre-paid advertiser campaigns. Advertisers promote their links worldwide while users and developers earn rewards from verified ad views.
     </p>
     <ol class="info-list">
-      <li><strong>For Viewers (Earners):</strong> Tap <em>"LOAD NEXT +2 ADS"</em> to view 2 sponsored campaigns per batch. Every ad view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> within the 100-ad daily device quota).</li>
-      <li><strong>For Advertisers (Creators & Sellers):</strong> Submit your campaign below to broadcast your link live across all connected devices and partner apps.</li>
+      <li><strong>For Viewers & Developers:</strong> Tap <em>"LOAD NEXT +2 ADS"</em> or embed our widget in your app/website. Every verified view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> within the 100-ad daily device quota).</li>
+      <li><strong>For Advertisers (Pre-Paid Campaigns):</strong> Submit your campaign below and complete payment via GCash/Maya so your ad goes live across all connected devices and partner apps.</li>
       <li><strong>Payouts ($1.00 Minimum):</strong> Once your balance reaches <strong>$1.0000</strong> (10,000 total ad views), submit your GCash, Maya, or PayPal details to request a payout.</li>
     </ol>
   </div>
@@ -88,23 +88,24 @@
     <h2>⚖️ OFFICIAL RULES & GUIDELINES</h2>
     <ul class="info-list">
       <li><strong>Daily Device Quota:</strong> Up to <strong>100 ad views per day</strong> are credited per device/browser (resets automatically every 24 hours, with <em>no limit</em> on total accumulated earnings).</li>
-      <li><strong>Open Access Policy:</strong> Open to everyone with no app store approval required; self-viewing is permitted within the 100 ads/day device quota.</li>
+      <li><strong>Pre-Paid Advertiser Policy:</strong> All submitted advertiser campaigns require payment verification before going live in the active rotation.</li>
       <li><strong>Strict Content Policy:</strong> Phishing links, adult content, malware, and illegal gambling promotions are strictly prohibited. Violating ads will be removed immediately without refund.</li>
       <li><strong>Payout Verification:</strong> All $1.00+ payout requests undergo admin verification before disbursement via GCash, Maya, or PayPal.</li>
     </ul>
   </div>
 
   <div class="panel">
-    <h2>➕ SUBMIT ADVERTISER CAMPAIGN</h2>
+    <h2>➕ SUBMIT ADVERTISER CAMPAIGN (PRE-PAID)</h2>
     <div class="pay-box">
-      <strong>📢 Advertiser Rates & Priority Top-Up:</strong><br>
-      • Starter Package: <strong>₱10.00 ($0.20)</strong> = 100,000 Network Views | <strong>₱100.00 ($2.00)</strong> = 1,000,000 Views<br>
-      • For priority placement, email your payment receipt and Ad Title to <strong>mataalfred73@gmail.com</strong>.
+      <strong>📢 Advertiser Rates & Payment Instructions:</strong><br>
+      • Starter Package: <strong>₱10.00 ($0.20)</strong> = 100,000 Views | <strong>₱100.00 ($2.00)</strong> = 1,000,000 Views<br>
+      • Submit your campaign below, then email your GCash/Maya payment receipt and Ad Title to <strong>mataalfred73@gmail.com</strong> for instant activation.
     </div>
     <input type="text" id="adTitle" placeholder="Ad Title (e.g. Official Store / Channel / App)">
     <input type="text" id="adDesc" placeholder="Short Description (e.g. Visit & Explore Now!)">
     <input type="text" id="adUrl" placeholder="Destination URL (https://...)">
-    <button class="btn" onclick="publishAd()">🚀 PUBLISH CAMPAIGN LIVE</button>
+    <input type="text" id="adRef" placeholder="GCash / Maya Reference No. or Sender Name">
+    <button class="btn" onclick="publishAd()">🚀 SUBMIT CAMPAIGN FOR ACTIVATION</button>
     <div class="msg" id="pubMsg"></div>
   </div>
 
@@ -143,7 +144,7 @@ document.getElementById('webEmbedCode').value = '<iframe src="' + WIDGET + '" wi
 
 let defAds = [
   {title:"📢 Open Ad Slot #1",desc:"Advertise your brand or app live across the network!",url:BASE},
-  {title:"📢 Open Ad Slot #2",desc:"Submit your campaign below for instant visibility!",url:BASE}
+  {title:"📢 Open Ad Slot #2",desc:"Submit your pre-paid campaign below for instant visibility!",url:BASE}
 ];
 let pool = [...defAds], tot = +localStorage.getItem('pap_live_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
 
@@ -158,11 +159,3 @@ function ui() {
 async function syncFB() {
   try {
     let d = await (await fetch(FB + '.json')).json();
-    if (d && d.stats && typeof d.stats.total_views === 'number') glob = d.stats.total_views;
-    if (d && d.ads) {
-      let liveList = Object.values(d.ads);
-      if (liveList.length > 0) pool = liveList;
-    }
-    ui();
-  } catch(e) { fbBadge.innerText='🟡 SYNC RECONNECTING'; }
-}
