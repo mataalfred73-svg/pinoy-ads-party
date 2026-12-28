@@ -159,3 +159,57 @@ function ui() {
 async function syncFB() {
   try {
     let d = await (await fetch(FB + '.json')).json();
+    if (d && d.stats && typeof d.stats.total_views === 'number') glob = d.stats.total_views;
+    if (d && d.ads) {
+      let liveList = Object.values(d.ads).filter(x => x && x.approved === true);
+      if (liveList.length > 0) pool = liveList;
+    }
+    ui();
+  } catch(e) { fbBadge.innerText='🟡 SYNC RECONNECTING'; }
+}
+
+async function addGlob(n) {
+  try {
+    let c = (await (await fetch(FB + '/stats/total_views.json')).json()) || 0;
+    glob = c + n; ui();
+    await fetch(FB + '/stats/total_views.json', {method:'PUT', body:JSON.stringify(glob)});
+  } catch(e) {}
+}
+
+function serveNextPair() {
+  if (day >= LIM) return ui();
+  adPair.innerHTML = ''; let n = 0;
+  for (let i=0; i<2 && day<LIM; i++) {
+    let x = pool[cur++ % pool.length]; day++; tot++; n++;
+    adPair.innerHTML += '<div class="ad-card"><div><div class="ad-tag">SPONSORED • +$0.0001</div><h4>'+x.title+'</h4><p>'+x.desc+'</p></div><a class="btn" href="'+x.url+'" target="_blank">VISIT ➔</a></div>';
+  }
+  localStorage.setItem(tk, day); localStorage.setItem('pap_live_tot', tot);
+  statusMsg.innerText = '✅ +' + n + ' Ads Credited (+$' + (n*R).toFixed(4) + ')';
+  ui(); if (n > 0) addGlob(n);
+}
+
+async function publishAd() {
+  let t = adTitle.value.trim(), d = adDesc.value.trim(), u = adUrl.value.trim(), ref = adRef.value.trim();
+  if (!t || !u.startsWith('http')) return pubMsg.innerText='⚠️ Please enter an Ad Title and a valid https:// URL.';
+  let a = {title:t, desc:d||'Sponsored Campaign', url:u, paymentRef:ref||'Pending', approved:false, ts:Date.now()};
+  try {
+    await fetch(FB + '/ads.json', {method:'POST', body:JSON.stringify(a)});
+    adTitle.value=''; adDesc.value=''; adUrl.value=''; adRef.value='';
+    pubMsg.innerText='✅ Submitted! Send payment receipt to mataalfred73@gmail.com to activate your ad.';
+  } catch(e) { pubMsg.innerText='⚠️ Unable to submit campaign. Check connection.'; }
+}
+
+async function requestWithdraw() {
+  let b = tot * R, info = gcashInput.value.trim();
+  if (b < 1) return wdMsg.innerText='⚠️ Minimum withdrawal is $1.0000 (Current: $' + b.toFixed(4) + ')';
+  if (!info) return wdMsg.innerText='⚠️ Please enter your GCash / Maya / PayPal details.';
+  try {
+    await fetch(FB + '/withdrawals.json', {method:'POST', body:JSON.stringify({account:info, amount:b.toFixed(4), totalAds:tot, date:new Date().toISOString()})});
+    wdMsg.innerText='✅ Payout request submitted for verification.';
+  } catch(e) { wdMsg.innerText='⚠️ Unable to submit payout request.'; }
+}
+
+ui(); syncFB().then(serveNextPair);
+</script>
+</body>
+</html>
