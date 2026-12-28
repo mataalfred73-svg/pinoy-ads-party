@@ -20,6 +20,7 @@
   .panel h2{color:#FFD600;font-size:14px;margin-bottom:8px}
   .ad-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
   .ad-card{background:#1E293B;border:2px solid #0284C7;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
+  .empty-box{grid-column:1/-1;background:#0F172A;border:1.5px dashed #475569;border-radius:12px;padding:18px;text-align:center;color:#94A3B8;font-size:12px}
   .ad-tag{font-size:9.5px;background:#0F172A;color:#38BDF8;padding:2px 6px;border-radius:5px;width:fit-content;margin:0 auto 6px}
   .ad-card h4{color:#FFD600;font-size:13px;margin-bottom:4px}
   .ad-card p{color:#CBD5E1;font-size:11px;margin-bottom:8px}
@@ -67,18 +68,20 @@
       <h2 style="margin:0">📺 LIVE +2 AD SLOTS ($0.0002 / BATCH)</h2>
       <span style="font-size:11px;color:#00E5FF;font-weight:700">NO TOTAL LIMIT</span>
     </div>
-    <div class="ad-pair" id="adPair"></div>
-    <button class="btn btn-green" id="nextBtn" onclick="serveNextPair()">⚡ LOAD NEXT +2 ADS (+$0.0002)</button>
-    <div class="msg" id="statusMsg">Tap the button above to load +2 live ads and earn $0.0001 per ad.</div>
+    <div class="ad-pair" id="adPair">
+      <div class="empty-box">⏳ Checking live paid advertiser campaigns...</div>
+    </div>
+    <button class="btn btn-disabled" id="nextBtn" onclick="serveNextPair()">⏳ WAITING FOR PAID ADVERTISERS</button>
+    <div class="msg" id="statusMsg">Ads will activate automatically once a paid advertiser campaign is approved.</div>
   </div>
 
   <div class="panel">
     <h2>📖 ABOUT & HOW IT WORKS</h2>
     <p style="font-size:12px;color:#CBD5E1;margin-bottom:8px">
-      <strong>PINOY ADS NETWORK PARTY</strong> is a digital ad exchange and traffic platform funded by pre-paid advertiser campaigns. Advertisers promote their links worldwide while users and developers earn rewards from verified ad views.
+      <strong>PINOY ADS NETWORK PARTY</strong> is a digital ad exchange and traffic platform funded strictly by pre-paid advertiser campaigns. Advertisers promote their links worldwide while users and developers earn rewards from verified ad views.
     </p>
     <ol class="info-list">
-      <li><strong>For Viewers & Developers:</strong> Tap <em>"LOAD NEXT +2 ADS"</em> or embed our widget in your app/website. Every verified view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> within the 100-ad daily device quota).</li>
+      <li><strong>For Viewers & Developers:</strong> Tap <em>"LOAD NEXT +2 ADS"</em> when paid campaigns are active, or embed our widget in your app/website. Every verified view credits <strong>$0.0001</strong> (up to <strong>$0.0100/day</strong> within the 100-ad daily device quota).</li>
       <li><strong>For Advertisers (Pre-Paid Campaigns):</strong> Submit your campaign below and complete payment via GCash/Maya so your ad goes live across all connected devices and partner apps.</li>
       <li><strong>Payouts ($1.00 Minimum):</strong> Once your balance reaches <strong>$1.0000</strong> (10,000 total ad views), submit your GCash, Maya, or PayPal details to request a payout.</li>
     </ol>
@@ -112,9 +115,9 @@
   <div class="panel">
     <h2>🧩 EMBED IN YOUR APP OR WEBSITE (DEVELOPERS)</h2>
     <p style="font-size:11.5px;color:#94A3B8;margin-bottom:6px"><strong>Android / Sketchware Pro WebView URL (Height: 75dp):</strong></p>
-    <input type="text" id="appWidgetUrl" readonly value="">
+    <input type="text" id="appWidgetUrl" readonly value="https://github.io">
     <p style="font-size:11.5px;color:#94A3B8;margin-bottom:6px"><strong>Website / Blog HTML Iframe Code:</strong></p>
-    <textarea id="webEmbedCode" rows="2" readonly></textarea>
+    <textarea id="webEmbedCode" rows="2" readonly><iframe src="https://github.io" width="100%" height="76" style="border:none;border-radius:10px;overflow:hidden;" loading="lazy"></iframe></textarea>
   </div>
 
   <div class="panel">
@@ -134,26 +137,31 @@
 
 <script>
 const FB = "https://" + "pinoy-spin-party-default-rtdb.asia-southeast1.firebasedatabase.app/pinoy_ads_party";
-const BASE = "https://" + "mataalfred73-svg.github.io/pinoy-ads-party/";
-const WIDGET = BASE + "widget.html";
 const R = 0.0001, LIM = 100;
-const tk = 'pap_live_' + new Date().toISOString().slice(0,10);
+const tk = 'pap_prod_' + new Date().toISOString().slice(0,10);
 
-document.getElementById('appWidgetUrl').value = WIDGET;
-document.getElementById('webEmbedCode').value = '<iframe src="' + WIDGET + '" width="100%" height="76" style="border:none;border-radius:10px;overflow:hidden;" loading="lazy"></iframe>';
-
-let defAds = [
-  {title:"📢 Open Ad Slot #1",desc:"Advertise your brand or app live across the network!",url:BASE},
-  {title:"📢 Open Ad Slot #2",desc:"Submit your pre-paid campaign below for instant visibility!",url:BASE}
-];
-let pool = [...defAds], tot = +localStorage.getItem('pap_live_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
+let pool = [], tot = +localStorage.getItem('pap_prod_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
 
 function ui() {
-  dailyTxt.innerText = day + ' / ' + LIM;
-  totalTxt.innerText = tot.toLocaleString();
-  balTxt.innerText = '$' + (tot * R).toFixed(4);
-  globalTxt.innerText = glob.toLocaleString();
-  if (day >= LIM) { nextBtn.className='btn btn-disabled'; nextBtn.innerText='🛑 DAILY LIMIT REACHED (100/100)'; statusMsg.innerText='Daily device quota completed. Resets tomorrow.'; }
+  document.getElementById('dailyTxt').innerText = day + ' / ' + LIM;
+  document.getElementById('totalTxt').innerText = tot.toLocaleString();
+  document.getElementById('balTxt').innerText = '$' + (tot * R).toFixed(4);
+  document.getElementById('globalTxt').innerText = glob.toLocaleString();
+  let nb = document.getElementById('nextBtn');
+  let sm = document.getElementById('statusMsg');
+  if (pool.length === 0) {
+    nb.className = 'btn btn-disabled';
+    nb.innerText = '⏳ WAITING FOR PAID ADVERTISERS';
+
+       sm.innerText = 'No active paid ads yet. Submit a pre-paid campaign below to go live.';
+  } else if (day >= LIM) {
+    nb.className = 'btn btn-disabled';
+    nb.innerText = '🛑 DAILY LIMIT REACHED (100/100)';
+    sm.innerText = 'Daily device quota completed. Resets tomorrow.';
+  } else {
+    nb.className = 'btn btn-green';
+    nb.innerText = '⚡ LOAD NEXT +2 ADS (+$0.0002)';
+  }
 }
 
 async function syncFB() {
@@ -161,11 +169,25 @@ async function syncFB() {
     let d = await (await fetch(FB + '.json')).json();
     if (d && d.stats && typeof d.stats.total_views === 'number') glob = d.stats.total_views;
     if (d && d.ads) {
-      let liveList = Object.values(d.ads).filter(x => x && x.approved === true);
-      if (liveList.length > 0) pool = liveList;
+      pool = Object.values(d.ads).filter(x => x && x.approved === true);
+    }
+    let box = document.getElementById('adPair');
+    if (pool.length === 0) {
+      box.innerHTML = '<div class="empty-box">📢 <strong>No Active Paid Ads Yet</strong><br>Ad slots are ready! Submit a pre-paid advertiser campaign below to broadcast here.</div>';
+    } else {
+      renderPairOnly();
     }
     ui();
-  } catch(e) { fbBadge.innerText='🟡 SYNC RECONNECTING'; }
+  } catch(e) { document.getElementById('fbBadge').innerText = '🟡 SYNC RECONNECTING'; }
+}
+
+function renderPairOnly() {
+  let box = document.getElementById('adPair');
+  box.innerHTML = '';
+  for (let i = 0; i < 2; i++) {
+    let x = pool[(cur + i) % pool.length];
+    box.innerHTML += '<div class="ad-card"><div><div class="ad-tag">SPONSORED • +$0.0001</div><h4>' + x.title + '</h4><p>' + x.desc + '</p></div><a class="btn" href="' + x.url + '" target="_blank">VISIT ➔</a></div>';
+  }
 }
 
 async function addGlob(n) {
@@ -177,39 +199,52 @@ async function addGlob(n) {
 }
 
 function serveNextPair() {
-  if (day >= LIM) return ui();
-  adPair.innerHTML = ''; let n = 0;
-  for (let i=0; i<2 && day<LIM; i++) {
+  if (pool.length === 0 || day >= LIM) return ui();
+  let box = document.getElementById('adPair');
+  box.innerHTML = ''; let n = 0;
+  for (let i = 0; i < 2 && day < LIM; i++) {
     let x = pool[cur++ % pool.length]; day++; tot++; n++;
-    adPair.innerHTML += '<div class="ad-card"><div><div class="ad-tag">SPONSORED • +$0.0001</div><h4>'+x.title+'</h4><p>'+x.desc+'</p></div><a class="btn" href="'+x.url+'" target="_blank">VISIT ➔</a></div>';
+    box.innerHTML += '<div class="ad-card"><div><div class="ad-tag">SPONSORED • +$0.0001</div><h4>' + x.title + '</h4><p>' + x.desc + '</p></div><a class="btn" href="' + x.url + '" target="_blank">VISIT ➔</a></div>';
   }
-  localStorage.setItem(tk, day); localStorage.setItem('pap_live_tot', tot);
-  statusMsg.innerText = '✅ +' + n + ' Ads Credited (+$' + (n*R).toFixed(4) + ')';
+  localStorage.setItem(tk, day); localStorage.setItem('pap_prod_tot', tot);
+  document.getElementById('statusMsg').innerText = '✅ +' + n + ' Ads Credited (+$' + (n*R).toFixed(4) + ')';
   ui(); if (n > 0) addGlob(n);
 }
 
 async function publishAd() {
-  let t = adTitle.value.trim(), d = adDesc.value.trim(), u = adUrl.value.trim(), ref = adRef.value.trim();
-  if (!t || !u.startsWith('http')) return pubMsg.innerText='⚠️ Please enter an Ad Title and a valid https:// URL.';
+  let t = document.getElementById('adTitle').value.trim();
+  let d = document.getElementById('adDesc').value.trim();
+  let u = document.getElementById('adUrl').value.trim();
+  let ref = document.getElementById('adRef').value.trim();
+  let pm = document.getElementById('pubMsg');
+  if (!t || !u.startsWith('http')) return pm.innerText = '⚠️ Please enter an Ad Title and a valid https:// URL.';
   let a = {title:t, desc:d||'Sponsored Campaign', url:u, paymentRef:ref||'Pending', approved:false, ts:Date.now()};
   try {
     await fetch(FB + '/ads.json', {method:'POST', body:JSON.stringify(a)});
-    adTitle.value=''; adDesc.value=''; adUrl.value=''; adRef.value='';
-    pubMsg.innerText='✅ Submitted! Send payment receipt to mataalfred73@gmail.com to activate your ad.';
-  } catch(e) { pubMsg.innerText='⚠️ Unable to submit campaign. Check connection.'; }
+    document.getElementById('adTitle').value = '';
+    document.getElementById('adDesc').value = '';
+    document.getElementById('adUrl').value = '';
+    document.getElementById('adRef').value = '';
+    pm.innerText = '✅ Submitted! Email your payment receipt to mataalfred73@gmail.com to activate.';
+  } catch(e) { pm.innerText = '⚠️ Unable to submit campaign. Check connection.'; }
 }
 
 async function requestWithdraw() {
-  let b = tot * R, info = gcashInput.value.trim();
-  if (b < 1) return wdMsg.innerText='⚠️ Minimum withdrawal is $1.0000 (Current: $' + b.toFixed(4) + ')';
-  if (!info) return wdMsg.innerText='⚠️ Please enter your GCash / Maya / PayPal details.';
+  let b = tot * R;
+  let info = document.getElementById('gcashInput').value.trim();
+  let wm = document.getElementById('wdMsg');
+  if (b < 1) return wm.innerText = '⚠️ Minimum withdrawal is $1.0000 (Current: $' + b.toFixed(4) + ')';
+  if (!info) return wm.innerText = '⚠️ Please enter your GCash / Maya / PayPal details.';
   try {
     await fetch(FB + '/withdrawals.json', {method:'POST', body:JSON.stringify({account:info, amount:b.toFixed(4), totalAds:tot, date:new Date().toISOString()})});
-    wdMsg.innerText='✅ Payout request submitted for verification.';
-  } catch(e) { wdMsg.innerText='⚠️ Unable to submit payout request.'; }
+    wm.innerText = '✅ Payout request submitted for verification.';
+  } catch(e) { wm.innerText = '⚠️ Unable to submit payout request.'; }
 }
 
-ui(); syncFB().then(serveNextPair);
+document.getElementById('appWidgetUrl').value = "https://" + "mataalfred73-svg.github.io/pinoy-ads-party/widget.html";
+document.getElementById('webEmbedCode').value = '<iframe src="https://' + 'mataalfred73-svg.github.io/pinoy-ads-party/widget.html" width="100%" height="76" style="border:none;border-radius:10px;overflow:hidden;" loading="lazy"></iframe>';
+
+ui(); syncFB();
 </script>
 </body>
 </html>
