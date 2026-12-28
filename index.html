@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PINOY ADS NETWORK PARTY • Official Live Ad Exchange</title>
+<title>PINOY ADS NETWORK PARTY • Official Filipino Ad Exchange</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-  body{background:#090D16;color:#F8FAFC;line-height:1.5;padding:12px}
+  body{background:#090D16;color:#F8FAFC;line-height:1.55;padding:12px}
   .wrap{max-width:680px;margin:0 auto}
-  header{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:2px solid #FFD600;border-radius:16px;padding:18px 14px;text-align:center;margin-bottom:12px}
+  header{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:2px solid #FFD600;border-radius:16px;padding:20px 14px;text-align:center;margin-bottom:12px}
   h1{color:#FFD600;font-size:20px;letter-spacing:.5px}
   .sub{color:#38BDF8;font-size:11.5px;font-weight:700;margin-top:4px}
   .live-pill{display:inline-block;background:#065F46;color:#34D399;font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;margin-top:6px}
@@ -16,7 +16,8 @@
   .stat-box{background:#131B2E;border:1.5px solid #1E293B;border-radius:12px;padding:10px;text-align:center}
   .stat-lbl{font-size:10.5px;color:#94A3B8;font-weight:700}
   .stat-val{font-size:15px;color:#FFD600;font-weight:800;margin-top:2px}
-  .panel{background:#131B2E;border:1.5px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px}
+  .panel{background:#131B2E;border:1.5px solid #334155;border-radius:14px;padding:15px;margin-bottom:12px}
+  .panel h2{color:#FFD600;font-size:14px;margin-bottom:8px}
   .ad-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
   .ad-card{background:#1E293B;border:2px solid #0284C7;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
   .ad-tag{font-size:9.5px;background:#0F172A;color:#38BDF8;padding:2px 6px;border-radius:5px;width:fit-content;margin:0 auto 6px}
@@ -27,6 +28,9 @@
   .btn-disabled{background:#334155;color:#94A3B8;cursor:not-allowed}
   input{width:100%;background:#0F172A;border:1.5px solid #334155;color:#FFF;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12.5px}
   .msg{font-size:12px;color:#38BDF8;font-weight:700;text-align:center;margin-top:6px}
+  .info-list{padding-left:18px;color:#CBD5E1;font-size:12px}
+  .info-list li{margin-bottom:6px}
+  .pay-box{background:#0F172A;border:1px dashed #FFD600;border-radius:10px;padding:10px;margin-bottom:10px;font-size:11.5px;color:#E2E8F0}
   footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:16px;padding-top:12px;border-top:1px solid #1E293B}
 </style>
 </head>
@@ -34,9 +38,9 @@
 <div class="wrap">
   <header>
     <h1>👑 PINOY ADS NETWORK PARTY</h1>
-    <div class="sub">OPEN TO ALL • NO STORE NEEDED • SELF-VIEW ALLOWED</div>
+    <div class="sub">OFFICIAL FILIPINO DIGITAL AD EXCHANGE • OPEN TO ALL</div>
     <div class="live-pill" id="fbBadge">🟢 LIVE FIREBASE SYNC ACTIVE</div>
-    <p style="font-size:11.5px;color:#CBD5E1;margin-top:6px">Rate: <strong>0.0001 / Ad</strong> • <strong>+2 Ads</strong> per Batch • <strong>100 Ads/Day</strong> Limit per Phone</p>
+    <p style="font-size:11.5px;color:#CBD5E1;margin-top:6px">Rate: <strong>$0.0001 / Ad</strong> • <strong>+2 Ads</strong> per Batch • <strong>100 Ads/Day</strong> Quota per Device</p>
   </header>
 
   <div class="stats">
@@ -59,17 +63,44 @@
   </div>
 
   <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2 style="color:#FFD600;font-size:14px">📺 LIVE +2 AD SLOTS (0.0002 / BATCH)</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h2 style="margin:0">📺 LIVE +2 AD SLOTS ($0.0002 / BATCH)</h2>
       <span style="font-size:11px;color:#00E5FF;font-weight:700">NO TOTAL LIMIT</span>
     </div>
     <div class="ad-pair" id="adPair"></div>
-    <button class="btn btn-green" id="nextBtn" onclick="serveNextPair()">⚡ LOAD NEXT +2 ADS (+0.0002)</button>
-    <div class="msg" id="statusMsg">Tap button above to load +2 ads and earn 0.0001 per ad!</div>
+    <button class="btn btn-green" id="nextBtn" onclick="serveNextPair()">⚡ LOAD NEXT +2 ADS (+$0.0002)</button>
+    <div class="msg" id="statusMsg">Tap button above to load +2 ads and earn $0.0001 per ad!</div>
   </div>
 
   <div class="panel">
-    <h2 style="color:#FFD600;font-size:14px;margin-bottom:8px">➕ ADD YOUR AD (SHARED LIVE TO ALL PHONES)</h2>
+    <h2>📖 ANO ITO AT PAANO GUMAGANA? (ABOUT & GUIDE)</h2>
+    <p style="font-size:12px;color:#CBD5E1;margin-bottom:8px">
+      Ang <strong>PINOY ADS NETWORK PARTY</strong> ay isang 100% Filipino-made ad exchange at traffic platform kung saan pwedeng mag-promote ng negosyo, YouTube, TikTok, Shopee, o mobile apps ang sinuman—habang kumikita naman ang mga users sa pag-view at pag-explore ng mga ads.
+    </p>
+    <ol class="info-list">
+      <li><strong>Para sa Viewers (Earners):</strong> Pindutin ang <em>"LOAD NEXT +2 ADS"</em> para makakita ng 2 sponsored ads. Bawat ad view ay may katumbas na <strong>$0.0001</strong> (upang makabuo ng <strong>$0.0100/day</strong> sa 100 ads daily quota).</li>
+      <li><strong>Para sa Advertisers (Sellers & Creators):</strong> Mag-post ng ad campaign sa form sa ibaba para ipakita nang live sa lahat ng devices sa network.</li>
+      <li><strong>Withdrawal ($1.00 Minimum):</strong> Kapag naabot na ang <strong>$1.0000</strong> (10,000 total ad views), ilagay ang GCash o Maya details para ma-process ang payout.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>⚖️ OFFICIAL RULES & GUIDELINES</h2>
+    <ul class="info-list">
+      <li><strong>Daily Device Quota:</strong> Hanggang <strong>100 ad views bawat araw</strong> ang credited sa bawat device/browser (automatic nagre-reset araw-araw, <em>no limit</em> sa kabuuang ipon).</li>
+      <li><strong>Allowed Traffic:</strong> Open sa lahat at hindi kailangan ng app store; pinapayagan ang self-viewing sa loob ng 100/day quota.</li>
+      <li><strong>Strict Content Policy (Bawal ang Scam):</strong> Mahigpit na ipinagbabawal ang phishing links, adult content, malware, o ilegal na sugal. Ang sinumang lumabag ay automatic na tatanggalin sa database nang walang refund.</li>
+      <li><strong>Payout Verification:</strong> Lahat ng $1.00+ payout requests ay dumadaan sa manual admin verification bago ipadala sa GCash o Maya.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>➕ ADVERTISER CAMPAIGN SUBMIT (OPEN TO ALL)</h2>
+    <div class="pay-box">
+      <strong>📢 Advertiser Rates & Top-Up:</strong><br>
+      • Starter Promo: <strong>₱10.00</strong> = 100,000 Network Views | <strong>₱100.00</strong> = 1,000,000 Views<br>
+      • Para sa paid priority campaigns, mag-message sa <strong>mataalfred73@gmail.com</strong> kasama ang GCash/Maya receipt at Ad Title.
+    </div>
     <input type="text" id="adTitle" placeholder="Ad Title (e.g. My YouTube / Shopee / App)">
     <input type="text" id="adDesc" placeholder="Short Description (e.g. Download & Play Free!)">
     <input type="text" id="adUrl" placeholder="Destination Link (https://...)">
@@ -78,8 +109,8 @@
   </div>
 
   <div class="panel">
-    <h2 style="color:#FFD600;font-size:14px;margin-bottom:6px">💸 WITHDRAWAL ($1.00 MINIMUM)</h2>
-    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:8px">Reach <strong>$1.0000</strong> (10,000 Ad Views) to send payout request straight to Admin Firebase.</p>
+    <h2>💸 WITHDRAWAL REQUEST ($1.00 MINIMUM)</h2>
+    <p style="font-size:11.5px;color:#94A3B8;margin-bottom:8px">Reach <strong>$1.0000</strong> (10,000 Ad Views) to send your GCash / Maya payout request directly to Admin.</p>
     <input type="text" id="gcashInput" placeholder="Enter GCash / Maya Number & Full Name">
     <button class="btn" onclick="requestWithdraw()">💳 REQUEST $1.00 PAYOUT</button>
     <div class="msg" id="wdMsg"></div>
@@ -97,10 +128,10 @@ const FB = "https://" + "pinoy-spin-party-default-rtdb.asia-southeast1.firebased
 const R = 0.0001, LIM = 100;
 const tk = 'pap_' + new Date().toISOString().slice(0,10);
 let defAds = [
-  {title:"🚌 Pinoy Jeepney Party",desc:"3-Lane Manila to Baguio Arcade!",url:"https://itch.io"},
-  {title:"🍉 Pinoy Fruit Party",desc:"5v5 Tropical Fruit Match-3!",url:"https://itch.io"},
-  {title:"👑 Pinoy First Portal",desc:"Official Filipino Games Hub!",url:"https://github.io"},
-  {title:"🎡 Pinoy Spin Party",desc:"Fiesta Wheel & VIP Vaults!",url:"https://github.io"}
+  {title:"🚌 Pinoy Jeepney Party",desc:"3-Lane Manila to Baguio Highway Arcade!",url:"https://" + "alfred122.itch.io/pinoy-jeepney-party"},
+  {title:"🍉 Pinoy Fruit Party",desc:"5v5 Tropical Fruit Match-3 Warzone!",url:"https://" + "alfred122.itch.io/pinoy-fruit-party"},
+  {title:"👑 Pinoy First Portal",desc:"Official Filipino Android Games Hub!",url:"https://" + "mataalfred73-svg.github.io"},
+  {title:"🎡 Pinoy Spin Party",desc:"Fiesta Wheel & VIP Vaults Coming Soon!",url:"https://" + "mataalfred73-svg.github.io"}
 ];
 let pool = [...defAds], tot = +localStorage.getItem('pap_tot')||0, day = +localStorage.getItem(tk)||0, glob = 0, cur = 0;
 
@@ -109,7 +140,7 @@ function ui() {
   totalTxt.innerText = tot.toLocaleString();
   balTxt.innerText = '$' + (tot * R).toFixed(4);
   globalTxt.innerText = glob.toLocaleString();
-  if (day >= LIM) { nextBtn.className='btn btn-disabled'; nextBtn.innerText='🛑 DAILY LIMIT (100/100)'; statusMsg.innerText='Quota done today!'; }
+  if (day >= LIM) { nextBtn.className='btn btn-disabled'; nextBtn.innerText='🛑 DAILY LIMIT (100/100)'; statusMsg.innerText='Quota done today! Come back tomorrow.'; }
 }
 
 async function syncFB() {
@@ -134,35 +165,3 @@ function serveNextPair() {
   adPair.innerHTML = ''; let n = 0;
   for (let i=0; i<2 && day<LIM; i++) {
     let x = pool[cur++ % pool.length]; day++; tot++; n++;
-    adPair.innerHTML += '<div class="ad-card"><div><div class="ad-tag">SPONSORED • +0.0001</div><h4>'+x.title+'</h4><p>'+x.desc+'</p></div><a class="btn" href="'+x.url+'" target="_blank">VISIT ➔</a></div>';
-  }
-  localStorage.setItem(tk, day); localStorage.setItem('pap_tot', tot);
-  statusMsg.innerText = '✅ +' + n + ' Ads Credited (+$' + (n*R).toFixed(4) + ')!';
-  ui(); if (n > 0) addGlob(n);
-}
-
-async function publishAd() {
-  let t = adTitle.value.trim(), d = adDesc.value.trim(), u = adUrl.value.trim();
-  if (!t || !u.startsWith('http')) return pubMsg.innerText='⚠️ Enter Title & https:// link';
-  let a = {title:t, desc:d||'Sponsored Ad', url:u, ts:Date.now()};
-  try {
-    await fetch(FB + '/ads.json', {method:'POST', body:JSON.stringify(a)});
-    pool.push(a); adTitle.value=''; adDesc.value=''; adUrl.value='';
-    pubMsg.innerText='🎉 Live in Firebase!';
-  } catch(e) { pubMsg.innerText='⚠️ Check Firebase Rules'; }
-}
-
-async function requestWithdraw() {
-  let b = tot * R, info = gcashInput.value.trim();
-  if (b < 1) return wdMsg.innerText='⚠️ Minimum is $1.0000';
-  if (!info) return wdMsg.innerText='⚠️ Enter GCash/Maya details';
-  try {
-    await fetch(FB + '/withdrawals.json', {method:'POST', body:JSON.stringify({account:info, amount:b.toFixed(4), date:new Date().toISOString()})});
-    wdMsg.innerText='✅ Payout request sent to Firebase!';
-  } catch(e) { wdMsg.innerText='⚠️ Error sending request'; }
-}
-
-ui(); syncFB().then(serveNextPair);
-</script>
-</body>
-</html>
